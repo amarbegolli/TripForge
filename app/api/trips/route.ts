@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
     if(!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401})
    
     const body = await req.json()
-    const { destination, startDate, endDate, interests} = body
+    const { destination, startDate, endDate, itinerary, interests} = body
 
     if (!destination || !startDate || !endDate) {
         return NextResponse.json(
@@ -23,6 +23,7 @@ export async function POST(req: NextRequest) {
             startDate,
             endDate,
             interests,
+            itinerary: itinerary ??"",
             status: "Planning",
         },
     })

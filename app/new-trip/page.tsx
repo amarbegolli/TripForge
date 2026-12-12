@@ -7,6 +7,7 @@ export default function NewTrip() {
     const router = useRouter()
     const [loading, setLoading] = useState(false)
     const [itinerary, setItinerary] = useState("")
+    const [error, setError] = useState("")
 
     const [formData, setFormData] = useState({
         destination: "",
@@ -19,11 +20,13 @@ export default function NewTrip() {
         setFormData({ ...formData, [e.target.name]: e.target.value })
     }
 
-    async function handleSubmit(e: React.FormEvent) {
-      e.preventDefault()
-      setLoading(true)
-      setItinerary("")
-    
+   async function handleSubmit(e: React.FormEvent) {
+  e.preventDefault()
+  setLoading(true)
+  setItinerary("")
+  setError("")
+
+  try {
     const aiRes = await fetch("/api/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -31,16 +34,26 @@ export default function NewTrip() {
     })
 
     const aiData = await aiRes.json()
+
+    if (!aiRes.ok) {
+      setError(aiData.error ?? "Something went wrong")
+      return
+    }
+
     setItinerary(aiData.itinerary)
 
     await fetch("/api/trips", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData),
+      body: JSON.stringify({ ...formData, itinerary: aiData.itinerary }),
     })
-
-     setLoading(false)
+  } catch (err) {
+    console.error(err)
+    setError(err instanceof Error ? err.message : "Unexpected error")
+  } finally {
+    setLoading(false)
   }
+}
 
   return (
     <main className="min-h-screen bg-gray-950 text-white">
@@ -102,6 +115,7 @@ export default function NewTrip() {
           >
             {loading ? "AI is planning your trip... ✨" : "Generate Trip with AI ✨"}
           </button>
+          {error && <p className="text-red-400 text-sm">{error}</p>}
         </form>
 
         {itinerary && (

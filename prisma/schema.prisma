@@ -15,6 +15,7 @@ model Trip {
   startDate   String
   endDate     String
   interests   String
+  itinerary   String?
   status      String   @default("Planning")
   createdAt   DateTime @default(now())
   expenses    Expense[]
