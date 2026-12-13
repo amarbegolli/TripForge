@@ -2,7 +2,7 @@
 
 AI-powered travel planner that generates personalized day-by-day itineraries.
 
-🌐 **Live Demo**: https://trip-forge-one.vercel.app
+🌐 **Live Demo**: https://triptravelervercel.app
 
 ## Features
 
