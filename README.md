@@ -2,7 +2,7 @@
 
 AI-powered travel planner that generates personalized day-by-day itineraries.
 
-🌐 **Live Demo**: https://triptravelervercel.app
+🌐 **Live Demo**: https://triptraveler.vercel.app
 
 ## Features
 
